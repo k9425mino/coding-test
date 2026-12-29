@@ -4,21 +4,17 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int N = sc.nextInt();
+        String N = sc.nextLine();
+        String[] places = N.split("");
 
-        ArrayList<Integer> places = new ArrayList<>();
-        while (N > 0) {
-            places.add(N % 10);
-            N /= 10;
+        Arrays.sort(places, Collections.reverseOrder());
+
+        StringBuilder sb = new StringBuilder();
+        for (String place : places) {
+            sb.append(place);
         }
 
-        places.sort(Comparator.reverseOrder());
-
-        int answer = 0;
-        for (int place : places) {
-            answer *= 10;
-            answer += place;
-        }
+        String answer = sb.toString();
 
         System.out.print(answer);
     }
