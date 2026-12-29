@@ -1,21 +1,21 @@
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 
 class Solution {
     public int[] solution(int[] array, int[][] commands) {
-        ArrayList<Integer> answer = new ArrayList<>();
-        for (int[] command : commands) {
-            int i = command[0];
-            int j = command[1];
-            int k = command[2];
-            ArrayList<Integer> list = new ArrayList<>();
-            for (int temp = i - 1; temp < j; temp++) {
-                list.add(array[temp]);
-            }
-            Collections.sort(list);
-            answer.add(list.get(k - 1));
-        }
+        int len = commands.length;
+        int[] answer = new int[len];
 
-        return answer.stream().mapToInt(Integer::intValue).toArray();
+        for (int n = 0; n < len; n++) {
+            int i = commands[n][0];
+            int j = commands[n][1];
+            int k = commands[n][2];
+
+            int[] temp = Arrays.copyOfRange(array, i - 1, j);
+            Arrays.sort(temp);
+
+            answer[n] = temp[k - 1];
+        }
+        
+        return answer;
     }
 }
